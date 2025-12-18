@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Station Should I Visit?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-8">
+    <div id="app" class="max-w-4xl mx-auto">
+        <!-- Content will be inserted here by JavaScript -->
+    </div>
+
+    <script>
+        let currentStep = 'start';
+        let history = ['start'];
+
+        function goBack() {
+            if (history.length > 1) {
+                history.pop();
+                currentStep = history[history.length - 1];
+                render();
+            }
+        }
+
+        function navigate(step) {
+            history.push(step);
+            currentStep = step;
+            render();
+        }
+
+        function reset() {
+            currentStep = 'start';
+            history = ['start'];
+            render();
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            let content = '';
+
+            // Back button (if not on start)
+            if (history.length > 1 && currentStep !== 'start') {
+                content += `
+                    <button onclick="goBack()" class="mb-6 bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md">
+                        ← Back
+                    </button>
+                `;
+            }
+
+            content += '<div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12">';
+
+            switch (currentStep) {
+                case 'start':
+                    content += `
+                        <div class="text-center space-y-8">
+                            <h1 class="text-4xl font-bold text-green-700 mb-4">
+                                Which Station Should I Visit?
+                            </h1>
+                            <p class="text-lg text-gray-600 mb-2">Station Decision Guide (Stations 1-6)</p>
+                            <p class="text-xl text-gray-700 mb-8">
+                                How are you feeling right now?
+                            </p>
+                            
+                            <div class="grid gap-4 max-w-2xl mx-auto">
+                                <button onclick="navigate('overwhelmed')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg transform transition hover:scale-105">
+                                    I feel overwhelmed or my body feels tense
+                                </button>
+                                
+                                <button onclick="navigate('big-emotions')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg transform transition hover:scale-105">
+                                    I feel big emotions (sad, angry, frustrated, excited)
+                                </button>
+                                
+                                <button onclick="navigate('sensory')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg transform transition hover:scale-105">
+                                    I feel overstimulated or my senses feel "too much"
+                                </button>
+                                
+                                <button onclick="navigate('tired')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg transform transition hover:scale-105">
+                                    I feel tired, foggy, or need space
+                                </button>
+                                
+                                <button onclick="navigate('not-sure')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg transform transition hover:scale-105">
+                                    I'm not sure what I feel
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'overwhelmed':
+                    content += `
+                        <div class="text-center space-y-8">
+                            <h2 class="text-3xl font-bold text-blue-700 mb-4">
+                                You feel overwhelmed or tense
+                            </h2>
+                            <p class="text-xl text-gray-700 mb-8">
+                                Do you want to move your body?
+                            </p>
+                            
+                            <div class="flex gap-6 justify-center">
+                                <button onclick="navigate('somatic')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-6 px-12 rounded-lg shadow-lg text-xl transform transition hover:scale-105">
+                                    YES
+                                </button>
+                                
+                                <button onclick="navigate('grounding')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-6 px-12 rounded-lg shadow-lg text-xl transform transition hover:scale-105">
+                                    NO
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'big-emotions':
+                    content += `
+                        <div class="text-center space-y-8">
+                            <h2 class="text-3xl font-bold text-blue-700 mb-4">
+                                You feel big emotions
+                            </h2>
+                            <p class="text-xl text-gray-700 mb-8">
+                                Do you want to express what you're feeling?
+                            </p>
+                            
+                            <div class="flex gap-6 justify-center">
+                                <button onclick="navigate('creative')" class="bg-green-500 hover:bg-green-600 text-white font-bold py-6 px-12 rounded-lg shadow-lg text-xl transform transition hover:scale-105">
+                                    YES
+                                </button>
+                                
+                                <button onclick="navigate('music')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-6 px-12 rounded-lg shadow-lg text-xl transform transition hover:scale-105">
+                                    NO
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'not-sure':
+                    content += `
+                        <div class="text-center space-y-8">
+                            <h2 class="text-3xl font-bold text-blue-700 mb-4">
+                                You're not sure what you feel
+                            </h2>
+                            <p class="text-xl text-gray-700 mb-8">
+                                Do you want to figure it out by moving or being still?
+                            </p>
+                            
+                            <div class="flex gap-6 justify-center">
+                                <button onclick="navigate('somatic')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-6 px-12 rounded-lg shadow-lg text-xl transform transition hover:scale-105">
+                                    MOVING
+                                </button>
+                                
+                                <button onclick="navigate('quiet')" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-6 px-12 rounded-lg shadow-lg text-xl transform transition hover:scale-105">
+                                    STILL
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'somatic':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-purple-100 border-4 border-purple-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-purple-800 mb-4">
+                                    🏃 Station 3: Somatic Reset Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time to shake it out, stretch, and release tension through movement
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'grounding':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-green-100 border-4 border-green-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-green-800 mb-4">
+                                    🧘 Station 1: Grounding & Breath Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time for calm breathing and mindfulness
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'creative':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-yellow-100 border-4 border-yellow-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-yellow-800 mb-4">
+                                    🎨 Station 2: Creative Expression Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time to draw, write, and create to express your feelings
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'music':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-pink-100 border-4 border-pink-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-pink-800 mb-4">
+                                    🎵 Station 6: Music & Emotional Processing Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time to listen, feel, and process your emotions through music
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'sensory':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-blue-100 border-4 border-blue-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-blue-800 mb-4">
+                                    ✨ Station 5: Sensory Regulation Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time for fidgets, calming tools, and sensory input
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'tired':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-indigo-100 border-4 border-indigo-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-indigo-800 mb-4">
+                                    🌙 Station 4: Quiet Rest & Reflection Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time for a soft space, journaling, and peaceful time
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'quiet':
+                    content += `
+                        <div class="text-center space-y-6">
+                            <div class="bg-indigo-100 border-4 border-indigo-600 rounded-xl p-8 max-w-2xl mx-auto">
+                                <h2 class="text-4xl font-bold text-indigo-800 mb-4">
+                                    🌙 Station 4: Quiet Rest & Reflection Station
+                                </h2>
+                                <p class="text-xl text-gray-700 mb-4">
+                                    This is your station!
+                                </p>
+                                <p class="text-lg text-gray-600">
+                                    Time for a soft space, journaling, and peaceful time
+                                </p>
+                            </div>
+                            <button onclick="reset()" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg mt-6">
+                                Start Over
+                            </button>
+                        </div>
+                    `;
+                    break;
+            }
+
+            content += '</div>';
+            content += `
+                <div class="text-center mt-8 text-gray-600">
+                    <p class="text-sm">
+                        Follow the questions to find the perfect regulation station for you!
+                    </p>
+                </div>
+            `;
+
+            app.innerHTML = content;
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
